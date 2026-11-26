@@ -1,0 +1,24 @@
+{
+  "runname": "core_maths",
+  "comp": 2,
+  "basis": [
+    [
+      "x",
+      "a"
+    ],
+    [
+      "inv"
+    ],
+    [
+      "+",
+      "*",
+      "-",
+      "/",
+      "pow"
+    ]
+  ],
+  "timestamp": "2026-11-17T19:07:01.982410",
+  "n_raw": 2,
+  "n_kept": 0,
+  "n_rejected": 2
+}

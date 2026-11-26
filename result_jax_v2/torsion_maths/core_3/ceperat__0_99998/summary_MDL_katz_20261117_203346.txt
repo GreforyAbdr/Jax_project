@@ -1,0 +1,100 @@
+# СВОДКА MDL (режим: katz)
+============================================================
+# Формула: chi2/2 - log P_Katz - (p/2)log(3) + sum log c_j + Fisher
+
+МЕСТО #1
+Уравнение : pow(x,a0)
+chi2      = 8.0972
+Comp_Score= 37.0146
+k_nodes   = 3
+Katz      = -9.5844
+Fisher    = 25.0294
+
+МЕСТО #2
+Уравнение : a0/x
+chi2      = 28.2872
+Comp_Score= 45.1091
+k_nodes   = 5
+Katz      = -6.1285
+Fisher    = 26.4849
+
+МЕСТО #3
+Уравнение : a0*x
+chi2      = 72.5391
+Comp_Score= 61.1347
+k_nodes   = 3
+Katz      = -1.9305
+Fisher    = 24.5826
+
+МЕСТО #4
+Уравнение : a0 + x
+chi2      = 114.6198
+Comp_Score= 79.0280
+k_nodes   = 3
+Katz      = -10.0732
+Fisher    = 13.2927
+
+МЕСТО #5
+Уравнение : x
+chi2      = 114.6198
+Comp_Score= 79.6992
+k_nodes   = 1
+Katz      = -5.7690
+Fisher    = 17.7189
+
+МЕСТО #6
+Уравнение : a0 - x
+chi2      = 114.6198
+Comp_Score= 80.0448
+k_nodes   = 5
+Katz      = -11.0901
+Fisher    = 13.2927
+
+МЕСТО #7
+Уравнение : sinh(log(x))
+chi2      = 105.9683
+Comp_Score= 82.8304
+k_nodes   = 3
+Katz      = -13.2782
+Fisher    = 17.6666
+
+МЕСТО #8
+Уравнение : log(sinh(x))
+chi2      = 114.4125
+Comp_Score= 89.0299
+k_nodes   = 3
+Katz      = -15.2033
+Fisher    = 17.7190
+
+МЕСТО #9
+Уравнение : log(cosh(x))
+chi2      = 114.8674
+Comp_Score= 89.6954
+k_nodes   = 3
+Katz      = -15.6415
+Fisher    = 17.7188
+
+МЕСТО #10
+Уравнение : cosh(log(x))
+chi2      = 153.5242
+Comp_Score= 107.0315
+k_nodes   = 3
+Katz      = -13.7165
+Fisher    = 17.6515
+
+МЕСТО #11
+Уравнение : exp(exp(x))
+chi2      = 297.3807
+Comp_Score= 182.3462
+k_nodes   = 3
+Katz      = -17.1073
+Fisher    = 17.6472
+
+МЕСТО #12
+Уравнение : cosh(exp(x))
+chi2      = 302.7231
+Comp_Score= 184.6567
+k_nodes   = 3
+Katz      = -16.6983
+Fisher    = 17.6955
+

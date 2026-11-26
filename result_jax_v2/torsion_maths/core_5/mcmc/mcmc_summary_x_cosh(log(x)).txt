@@ -1,0 +1,3 @@
+           mean     sd  hdi_3%  hdi_97%  mcse_mean  mcse_sd  ess_bulk  ess_tail  r_hat
+log_lam -10.263  6.727 -19.998   -3.025      1.161    0.395      35.0      40.0   3.81
+n         1.580  0.994   0.529    3.109      0.168    0.062      35.0      32.0   3.84

@@ -1,0 +1,26 @@
+# ОТФИЛЬТРОВАННЫЕ УРАВНЕНИЯ (comp=3)
+# Всего: 23
+
+#  0: exp(exp(x))
+#  1: a0 + x
+#  2: exp(sinh(x))
+#  3: a0 - x
+#  4: sinh(cosh(x))
+#  5: pow(x,x)
+#  6: sinh(log(x))
+#  7: exp(cosh(x))
+#  8: cosh(exp(x))
+#  9: cosh(sinh(x))
+# 10: sinh(sinh(x))
+# 11: exp(sinh(a0))
+# 12: exp(-x)
+# 13: a0/x
+# 14: x
+# 15: log(cosh(x))
+# 16: pow(x,a0)
+# 17: cosh(cosh(x))
+# 18: exp(cosh(a0))
+# 19: cosh(log(x))
+# 20: log(sinh(x))
+# 21: sinh(exp(x))
+# 22: a0*x

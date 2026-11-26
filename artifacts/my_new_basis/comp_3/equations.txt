@@ -1,0 +1,11 @@
+cos(cos(x))
+sin(cos(x))
+x
+cos(sin(x))
+a0 + x
+pow(x,x)
+a0*x
+sin(sin(x))
+a0/x
+a0 - x
+pow(x,a0)

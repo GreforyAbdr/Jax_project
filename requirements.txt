@@ -1,0 +1,12 @@
+jax[cuda12]>=0.4.20
+numpy>=1.24
+scipy>=1.10
+sympy>=1.12
+matplotlib
+pytest
+mpi4py
+numpyro
+arviz
+corner
+git+https://github.com/DeaglanBartlett/ESR.git#egg=esr
+git+https://github.com/DeaglanBartlett/katz.git#egg=katz

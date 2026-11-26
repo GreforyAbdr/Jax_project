@@ -1,0 +1,50 @@
+# ОТФИЛЬТРОВАННЫЕ УРАВНЕНИЯ (comp=5)
+# Всего: 47
+
+#  0: pow(x,x)
+#  1: pow(x,(a0*x))
+#  2: x + pow(x,x)
+#  3: a0 - pow(x,x)
+#  4: x*(a0 - x)
+#  5: a0/(a1 - x)
+#  6: a0*x
+#  7: (a0 - x)/x
+#  8: a1*(a0 + x)
+#  9: pow(x,a0)
+# 10: a1 + pow(x,a0)
+# 11: x - pow(x,a0)
+# 12: a0*x - x
+# 13: pow(x,a0)/x
+# 14: a0/pow(x,x)
+# 15: a1*pow(x,a0)
+# 16: a0 - pow(x,a1)
+# 17: a0 - x
+# 18: a0/x - x
+# 19: pow(x,(a0/x))
+# 20: pow(x,(pow(x,a0)))
+# 21: a0 + x
+# 22: a0/(a1 + x)
+# 23: pow(x,x)/x
+# 24: x + pow(x,a0)
+# 25: a0*pow(x,x)
+# 26: pow(x,(pow(x,x)))
+# 27: x*(a0 + x)
+# 28: -x
+# 29: a0/x + a1
+# 30: pow(x,(a0 - x))
+# 31: a0 + a1*x
+# 32: x
+# 33: a0/x
+# 34: x - pow(x,x)
+# 35: pow(x,(a0 + x))
+# 36: a0 + pow(x,x)
+# 37: a1*(a0 - x)
+# 38: -x + pow(x,a0)
+# 39: x/(a0 - x)
+# 40: a0*x + x
+# 41: x*pow(x,x)
+# 42: -x + pow(x,x)
+# 43: x/(a0 + x)
+# 44: a0/x + x
+# 45: x/pow(x,x)
+# 46: x*pow(x,a0)

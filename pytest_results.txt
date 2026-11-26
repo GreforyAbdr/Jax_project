@@ -1,0 +1,98 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.16, pytest-8.4.2, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /kaggle/working
+plugins: anyio-4.15.1, langsmith-0.14.12, platformdirs-4.13.5, typeguard-4.6.0
+collecting ... collected 61 items
+
+tests/test_benchmarks.py::test_D1_article_benchmark PASSED               [  1%]
+tests/test_benchmarks.py::test_D2_independent_implementation PASSED      [  3%]
+tests/test_continuity.py::test_B2_continuity PASSED                      [  4%]
+tests/test_contract_api.py::test_chi2_wrong_length PASSED                [  6%]
+tests/test_contract_api.py::test_observables_dict_keys PASSED            [  8%]
+tests/test_contract_api.py::test_sanitize_for_json PASSED                [  9%]
+tests/test_differential_scipy.py::test_step_by_step_equivalence PASSED   [ 11%]
+tests/test_e2e_pipeline.py::test_main_creates_summary_and_parsable PASSED [ 13%]
+tests/test_e2e_pipeline.py::test_filtered_equations_created PASSED       [ 14%]
+tests/test_e2e_pipeline.py::test_checkpoint_created_and_loadable PASSED  [ 16%]
+tests/test_entry_points.py::test_script_syntax_valid[main_jax.py] PASSED [ 18%]
+tests/test_entry_points.py::test_script_syntax_valid[model_selection.py] PASSED [ 19%]
+tests/test_entry_points.py::test_script_syntax_valid[check_physics.py] PASSED [ 21%]
+tests/test_entry_points.py::test_script_syntax_valid[run_mcmc.py] PASSED [ 22%]
+tests/test_entry_points.py::test_script_syntax_valid[run_profile.py] PASSED [ 24%]
+tests/test_entry_points.py::test_script_syntax_valid[test_equivalence.py] PASSED [ 26%]
+tests/test_entry_points.py::test_script_syntax_valid[original_impl.py] PASSED [ 27%]
+tests/test_entry_points.py::test_script_syntax_valid[stage1_generate.py] PASSED [ 29%]
+tests/test_entry_points.py::test_script_syntax_valid[my_esr_main.py] PASSED [ 31%]
+tests/test_entry_points.py::test_script_syntax_valid[launcher.py] PASSED [ 32%]
+tests/test_entry_points.py::test_argparse_help[run_mcmc.py] PASSED       [ 34%]
+tests/test_entry_points.py::test_argparse_help[run_profile.py] PASSED    [ 36%]
+tests/test_entry_points.py::test_stage1_no_args_exits_cleanly PASSED     [ 37%]
+tests/test_entry_points.py::test_launcher_imports_main PASSED            [ 39%]
+tests/test_math_analytical.py::test_phi_E_parabola PASSED                [ 40%]
+tests/test_math_analytical.py::test_eps_delta_parabola PASSED            [ 42%]
+tests/test_math_analytical.py::test_phi_E_cluster PASSED                 [ 44%]
+tests/test_math_analytical.py::test_phi_E_negative_only PASSED           [ 45%]
+tests/test_math_analytical.py::test_phi_I_negative_branch PASSED         [ 47%]
+tests/test_math_analytical.py::test_phi_I_newton_matches_brentq_negative_phiE PASSED [ 49%]
+tests/test_math_invariants.py::test_de_sitter_limit PASSED               [ 50%]
+tests/test_math_invariants.py::test_scale_invariance PASSED              [ 52%]
+tests/test_numerical_convergence.py::test_brentq_convergence PASSED      [ 54%]
+tests/test_numerical_convergence.py::test_gl_integral_accuracy PASSED    [ 55%]
+tests/test_numerical_convergence.py::test_brentq_nan_returns_nan PASSED  [ 57%]
+tests/test_numerical_convergence.py::test_brentq_mid_nan_returns_nan PASSED [ 59%]
+tests/test_numerical_convergence.py::test_brentq_clean_interval_still_works PASSED [ 60%]
+tests/test_optimizer.py::test_F3_golden_test PASSED                      [ 62%]
+tests/test_output_contract.py::test_checkpoint_roundtrip PASSED          [ 63%]
+tests/test_output_contract.py::test_v29_migration_invalidates_stuck_bic PASSED [ 65%]
+tests/test_output_contract.py::test_mdl_filter_excludes_mdl_files PASSED [ 67%]
+tests/test_output_contract.py::test_checkpoint_has_all_required_keys PASSED [ 68%]
+tests/test_physics.py::test_A3_consistency PASSED                        [ 70%]
+tests/test_physics.py::test_B1_GR_limit_consistency PASSED               [ 72%]
+tests/test_physics.py::test_C4_root_finding PASSED                       [ 73%]
+tests/test_pipeline_robustness.py::test_below_min_n PASSED               [ 75%]
+tests/test_pipeline_robustness.py::test_boundary_a0_zero PASSED          [ 77%]
+tests/test_pipeline_robustness.py::test_fuzz_random_equations PASSED     [ 78%]
+tests/test_recovery.py::test_F1_mock_recovery PASSED                     [ 80%]
+tests/test_reproducibility.py::test_chi2_deterministic PASSED            [ 81%]
+tests/test_reproducibility.py::test_shade_deterministic PASSED           [ 83%]
+tests/test_reproducibility.py::test_checkpoint_load_does_not_mutate PASSED [ 85%]
+tests/test_state_checkpoints.py::test_checkpoint_idempotency PASSED      [ 86%]
+tests/test_state_checkpoints.py::test_none_f_inf_in_checkpoint PASSED    [ 88%]
+tests/test_summary_roundtrip.py::test_parsers_identical PASSED           [ 90%]
+tests/test_summary_roundtrip.py::test_parsers_missing_file PASSED        [ 91%]
+tests/test_summary_roundtrip.py::test_parsers_top_n PASSED               [ 93%]
+tests/test_v19_jit_equivalence.py::test_jit_find_phi_E_equivalent_to_unijitted PASSED [ 95%]
+tests/test_v19_jit_equivalence.py::test_compute_observables_after_jit PASSED [ 96%]
+tests/test_v19_jit_equivalence.py::test_compute_observables_deterministic PASSED [ 98%]
+tests/test_v19_jit_equivalence.py::test_mdl_fisher_tolerates_partial_nan PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_e2e_pipeline.py::test_main_creates_summary_and_parsable
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:64: PyparsingDeprecationWarning: 'oneOf' deprecated - use 'one_of'
+    prop = Group((name + Suppress("=") + comma_separated(value)) | oneOf(_CONSTANTS))
+
+tests/test_e2e_pipeline.py::test_main_creates_summary_and_parsable
+tests/test_e2e_pipeline.py::test_main_creates_summary_and_parsable
+tests/test_e2e_pipeline.py::test_main_creates_summary_and_parsable
+tests/test_e2e_pipeline.py::test_main_creates_summary_and_parsable
+tests/test_e2e_pipeline.py::test_main_creates_summary_and_parsable
+tests/test_e2e_pipeline.py::test_main_creates_summary_and_parsable
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:85: PyparsingDeprecationWarning: 'parseString' deprecated - use 'parse_string'
+    parse = parser.parseString(pattern)
+
+tests/test_e2e_pipeline.py::test_main_creates_summary_and_parsable
+tests/test_e2e_pipeline.py::test_main_creates_summary_and_parsable
+tests/test_e2e_pipeline.py::test_main_creates_summary_and_parsable
+tests/test_e2e_pipeline.py::test_main_creates_summary_and_parsable
+tests/test_e2e_pipeline.py::test_main_creates_summary_and_parsable
+tests/test_e2e_pipeline.py::test_main_creates_summary_and_parsable
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_fontconfig_pattern.py:89: PyparsingDeprecationWarning: 'resetCache' deprecated - use 'reset_cache'
+    parser.resetCache()
+
+tests/test_e2e_pipeline.py::test_main_creates_summary_and_parsable
+  /usr/local/lib/python3.13/dist-packages/matplotlib/_mathtext.py:45: PyparsingDeprecationWarning: 'enablePackrat' deprecated - use 'enable_packrat'
+    ParserElement.enablePackrat()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 61 passed, 14 warnings in 267.09s (0:04:27) ==================

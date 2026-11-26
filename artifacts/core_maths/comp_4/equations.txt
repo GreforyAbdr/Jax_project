@@ -1,0 +1,6 @@
+a0 + x
+a0/x
+a0*x
+pow(x,a0)
+a0 - x
+pow(x,(-x))

@@ -1,0 +1,23 @@
+exp(exp(x))
+a0 + x
+exp(sinh(x))
+a0 - x
+sinh(cosh(x))
+pow(x,x)
+sinh(log(x))
+exp(cosh(x))
+cosh(exp(x))
+cosh(sinh(x))
+sinh(sinh(x))
+exp(sinh(a0))
+exp(-x)
+a0/x
+x
+log(cosh(x))
+pow(x,a0)
+cosh(cosh(x))
+exp(cosh(a0))
+cosh(log(x))
+log(sinh(x))
+sinh(exp(x))
+a0*x

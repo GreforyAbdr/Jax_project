@@ -1,0 +1,52 @@
+# СВОДКА MDL (режим: katz)
+============================================================
+# Формула: chi2/2 - log P_Katz - (p/2)log(3) + sum log c_j + Fisher
+
+МЕСТО #1
+Уравнение : pow(x,a0)
+chi2      = 8.2638
+Comp_Score= 37.1037
+k_nodes   = 3
+Katz      = -9.5844
+Fisher    = 25.0353
+
+МЕСТО #2
+Уравнение : a0/x
+chi2      = 28.2872
+Comp_Score= 45.1091
+k_nodes   = 5
+Katz      = -6.1285
+Fisher    = 26.4849
+
+МЕСТО #3
+Уравнение : a0*x
+chi2      = 72.5391
+Comp_Score= 61.1347
+k_nodes   = 3
+Katz      = -1.9305
+Fisher    = 24.5826
+
+МЕСТО #4
+Уравнение : a0 + x
+chi2      = 114.6199
+Comp_Score= 79.0279
+k_nodes   = 3
+Katz      = -10.0732
+Fisher    = 13.2927
+
+МЕСТО #5
+Уравнение : x
+chi2      = 114.6198
+Comp_Score= 79.6992
+k_nodes   = 1
+Katz      = -5.7690
+Fisher    = 17.7189
+
+МЕСТО #6
+Уравнение : a0 - x
+chi2      = 114.6199
+Comp_Score= 80.0448
+k_nodes   = 5
+Katz      = -11.0901
+Fisher    = 13.2927
+

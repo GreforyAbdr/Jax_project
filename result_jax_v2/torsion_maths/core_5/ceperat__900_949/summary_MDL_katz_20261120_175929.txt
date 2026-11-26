@@ -1,0 +1,228 @@
+# СВОДКА MDL (режим: katz)
+============================================================
+# Формула: chi2/2 - log P_Katz - (p/2)log(3) + sum log c_j + Fisher
+
+МЕСТО #1
+Уравнение : sinh(log(x))/x
+chi2      = 1.7886
+Comp_Score= 37.0888
+k_nodes   = 7
+Katz      = -19.7312
+Fisher    = 17.5620
+
+МЕСТО #2
+Уравнение : x/(a0 + x)
+chi2      = 2.6142
+Comp_Score= 39.0358
+k_nodes   = 7
+Katz      = -14.5295
+Fisher    = 24.8471
+
+МЕСТО #3
+Уравнение : cosh(a0/log(x))
+chi2      = 11.2189
+Comp_Score= 46.8651
+k_nodes   = 7
+Katz      = -16.6830
+Fisher    = 26.2206
+
+МЕСТО #4
+Уравнение : a0/(a1 + x)
+chi2      = 29.8772
+Comp_Score= 48.1069
+k_nodes   = 7
+Katz      = -14.5295
+Fisher    = 20.8360
+
+МЕСТО #5
+Уравнение : cosh(exp(pow(x,a0)))
+chi2      = 8.4898
+Comp_Score= 48.5101
+k_nodes   = 5
+Katz      = -20.5137
+Fisher    = 25.3994
+
+МЕСТО #6
+Уравнение : exp(-exp(sinh(x)))
+chi2      = 21.9806
+Comp_Score= 50.1920
+k_nodes   = 6
+Katz      = -22.9817
+Fisher    = 17.3186
+
+МЕСТО #7
+Уравнение : log(pow(x,log(x)))
+chi2      = 41.8789
+Comp_Score= 58.1059
+k_nodes   = 5
+Katz      = -20.5861
+Fisher    = 17.6790
+
+МЕСТО #8
+Уравнение : a0*log(sinh(x))
+chi2      = 72.4007
+Comp_Score= 71.3571
+k_nodes   = 5
+Katz      = -12.2265
+Fisher    = 24.5781
+
+МЕСТО #9
+Уравнение : a0*log(cosh(x))
+chi2      = 72.7111
+Comp_Score= 71.9543
+k_nodes   = 5
+Katz      = -12.6648
+Fisher    = 24.5819
+
+МЕСТО #10
+Уравнение : a0/x - x
+chi2      = 90.3704
+Comp_Score= 79.4436
+k_nodes   = 9
+Katz      = -12.4139
+Fisher    = 23.4924
+
+МЕСТО #11
+Уравнение : x*exp(-sinh(a0))
+chi2      = 77.1273
+Comp_Score= 79.8408
+k_nodes   = 7
+Katz      = -15.4934
+Fisher    = 27.4317
+
+МЕСТО #12
+Уравнение : log(pow(cosh(x),a0))
+chi2      = 72.7111
+Comp_Score= 80.7352
+k_nodes   = 5
+Katz      = -21.4457
+Fisher    = 24.5819
+
+МЕСТО #13
+Уравнение : sinh(x*sinh(a0))
+chi2      = 72.5393
+Comp_Score= 82.0168
+k_nodes   = 5
+Katz      = -22.8125
+Fisher    = 24.5826
+
+МЕСТО #14
+Уравнение : x - exp(sinh(a0))
+chi2      = 114.6219
+Comp_Score= 86.7508
+k_nodes   = 7
+Katz      = -17.7956
+Fisher    = 13.2922
+
+МЕСТО #15
+Уравнение : pow(sinh(exp(x)),a0)
+chi2      = 172.4627
+Comp_Score= 106.3414
+k_nodes   = 5
+Katz      = -19.6785
+⚠️  Fisher    = 2.0794
+
+МЕСТО #16
+Уравнение : sinh(a0/log(x))
+chi2      = 139.7173
+Comp_Score= 106.7441
+k_nodes   = 7
+Katz      = -15.9799
+Fisher    = 22.5535
+
+МЕСТО #17
+Уравнение : cosh(log(x))
+chi2      = 153.5242
+Comp_Score= 107.0315
+k_nodes   = 3
+Katz      = -13.7165
+Fisher    = 17.6515
+
+МЕСТО #18
+Уравнение : x - sinh(log(x))
+chi2      = 153.5242
+Comp_Score= 113.4377
+k_nodes   = 7
+Katz      = -20.1227
+Fisher    = 17.6515
+
+МЕСТО #19
+Уравнение : cosh(cosh(sinh(exp(x))))
+chi2      = 294.6201
+Comp_Score= 190.7273
+k_nodes   = 5
+Katz      = -26.7802
+Fisher    = 17.7357
+
+МЕСТО #20
+Уравнение : cosh(sinh(sinh(exp(x))))
+chi2      = 296.2484
+Comp_Score= 191.0616
+k_nodes   = 5
+Katz      = -26.3419
+Fisher    = 17.6941
+
+МЕСТО #21
+Уравнение : exp(cosh(sinh(exp(x))))
+chi2      = 296.8508
+Comp_Score= 192.2837
+k_nodes   = 5
+Katz      = -27.1892
+Fisher    = 17.7677
+
+МЕСТО #22
+Уравнение : cosh(pow(x,cosh(a0)))
+chi2      = 303.3821
+Comp_Score= 200.5212
+k_nodes   = 5
+Katz      = -22.8460
+Fisher    = 27.6321
+
+МЕСТО #23
+Уравнение : a0 + exp(sinh(x))
+chi2      = 324.8477
+Comp_Score= 200.5986
+k_nodes   = 5
+Katz      = -17.5130
+Fisher    = 22.3096
+
+МЕСТО #24
+Уравнение : cosh(sinh(exp(sinh(x))))
+chi2      = 382.9247
+Comp_Score= 234.4518
+k_nodes   = 5
+Katz      = -26.3419
+Fisher    = 17.7462
+
+МЕСТО #25
+Уравнение : cosh(cosh(exp(sinh(x))))
+chi2      = 387.8519
+Comp_Score= 237.3781
+k_nodes   = 5
+Katz      = -26.7802
+Fisher    = 17.7706
+
+МЕСТО #26
+Уравнение : x*sinh(log(x))
+chi2      = 490.2935
+Comp_Score= 275.8505
+k_nodes   = 5
+Katz      = -13.9127
+Fisher    = 17.8896
+
+МЕСТО #27
+Уравнение : log(pow(cosh(x),x))
+chi2      = 507.7237
+Comp_Score= 292.1417
+k_nodes   = 5
+Katz      = -21.4457
+Fisher    = 17.9327
+
+МЕСТО #28
+Уравнение : exp(log(x)/x)
+chi2      = 2617.8215
+Comp_Score= 1343.8233
+k_nodes   = 7
+Katz      = -18.4586
+Fisher    = 17.5525
+

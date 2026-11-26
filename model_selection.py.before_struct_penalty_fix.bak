@@ -1,0 +1,259 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+import os, sys, re, glob, argparse
+import numpy as np
+import jax
+import jax.numpy as jnp
+import sympy as sp
+from main_jax import (ScalarTorsionModelJAX, CHI2_BAD,
+    LAMBDA_MIN_LOG, LAMBDA_MAX_LOG, N_MIN, N_MAX,
+    A0_MIN_LOG, A0_MAX_LOG, A1_MIN, A1_MAX)
+
+try:
+    from katz.prior import KatzPrior
+    import esr
+    HAS_KATZ = True
+except ImportError:
+    HAS_KATZ = False
+
+def init_katz():
+    if not HAS_KATZ:
+        return None
+    
+    # МЕГА-БАЗИС: все функции, которые только могут встретиться в природе
+    basis = [["x", "a"], 
+             ["inv", "square", "sqrt", "exp", "log", "log10", "log2", 
+              "sin", "cos", "tan", "cot", "sec", "csc", 
+              "asin", "acos", "atan", 
+              "sinh", "cosh", "tanh", "coth", 
+              "arcsin", "arccos", "arctan", "arcsinh", "arccosh", "arctanh", 
+              "abs"], 
+             ["+", "*", "-", "/", "pow"]]
+    
+    corpus_path_1 = "/kaggle/working/katz/data/FeynmanEquations.csv"
+    corpus_path_2 = "/kaggle/working/katz/data/NewFeynman.csv"
+    out_file = "/kaggle/working/katz_standardised_equations.csv"
+    
+    if not os.path.exists(corpus_path_1):
+        print(f"⚠️ Файл {corpus_path_1} не найден. Используется заглушка.")
+        return None
+        
+    try:
+        kp = KatzPrior(2, basis, corpus_path_1, out_file)
+        print("✅ Katz Prior успешно инициализирован с МЕГА-БАЗИСОМ!")
+        return kp
+    except Exception as e:
+        import traceback
+        print("⚠️ Ошибка при создании KatzPrior:")
+        traceback.print_exc()
+        return None
+
+def parse_summary(filepath, top_n=20):
+
+    models = []
+    current = {}
+    if not os.path.exists(filepath):
+        return []
+    with open(filepath, 'r', encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if line.startswith("Уравнение :"):
+                eq_name = line.split(":", 1)[1].strip()
+                current['eq'] = eq_name # Заменяем Eq_3 на pow(x,a0)
+            elif line.startswith("chi2"):
+                current['chi2'] = float(line.split("=")[1].strip())
+            elif line.startswith("k, dof"):
+                parts = line.split("=")[1].split(",")
+                current['k'] = int(parts[0].strip())
+            elif line.startswith("λ"):
+                current['log_lam'] = np.log10(float(line.split("=")[1].strip()))
+            elif line.startswith("n "):
+                current['n'] = float(line.split("=")[1].strip())
+            elif line.startswith("a0,..."):
+                import ast as _ast
+                arr_str = line.split("=")[1].strip()
+                try:
+                    arr = [float(x) for x in _ast.literal_eval(arr_str)]
+                except (ValueError, SyntaxError) as _e:
+                    raise ValueError(f"Не разобрать a0,... = {arr_str!r}: {_e}")
+                current['hubble_params'] = arr
+                
+                if len(arr) > 0:
+                    x_opt = [current['log_lam'], current['n'], np.log10(arr[0])] + arr[1:]
+                else:
+                    x_opt = [current['log_lam'], current['n']]
+                current['x_opt'] = np.array(x_opt)
+                
+                models.append(current)
+                current = {}
+    return models[:top_n]
+
+
+def compute_fd_hessian(model, x_opt, eps=1e-4):
+    # V31: относительный шаг — параметры разных масштабов
+    # (log_lam ∈ [-20,-3], n ∈ [-1,5], log_a0 ∈ [-4,1.3]).
+    n = len(x_opt)
+    x0 = np.asarray(x_opt, dtype=float)
+    eps_vec = eps * np.maximum(1.0, np.abs(x0))
+    H = np.zeros((n, n))
+    for i in range(n):
+        ei = eps_vec[i]
+        for j in range(n):
+            ej = eps_vec[j]
+            x_pp = x0.copy(); x_pp[i] += ei; x_pp[j] += ej
+            x_pm = x0.copy(); x_pm[i] += ei; x_pm[j] -= ej
+            x_mp = x0.copy(); x_mp[i] -= ei; x_mp[j] += ej
+            x_mm = x0.copy(); x_mm[i] -= ei; x_mm[j] -= ej
+            c_pp = float(model.chi2(x_pp)); c_pm = float(model.chi2(x_pm))
+            c_mp = float(model.chi2(x_mp)); c_mm = float(model.chi2(x_mm))
+            if max(c_pp, c_pm, c_mp, c_mm) >= CHI2_BAD:
+                H[i, j] = np.nan
+            else:
+                H[i, j] = (c_pp - c_pm - c_mp + c_mm) / (4.0 * ei * ej)
+    return H
+
+def _get_prior_widths(x_opt):
+    """V26: prior width для каждого параметра — для Sousa MDL, Fisher-penalty."""
+    widths = [LAMBDA_MAX_LOG - LAMBDA_MIN_LOG, N_MAX - N_MIN]
+    if len(x_opt) > 2:
+        widths.append(A0_MAX_LOG - A0_MIN_LOG)
+        for _ in range(len(x_opt) - 3):
+            widths.append(A1_MAX - A1_MIN)
+    return widths[:len(x_opt)]
+
+
+def calculate_mdl(model, kp, compute_fisher=True):
+    eq = model['eq']
+    chi2 = model['chi2']
+    k = model['k']
+    
+    # n_ops - число уникальных операторов
+    try:
+        expr = sp.sympify(eq)
+        n_ops = max(int(expr.count_ops()), 2)
+    except Exception:
+        n_ops = 2
+        
+    # Структурный штраф
+    struct_penalty = -(k / 2.0) * np.log(3.0)
+    
+    # Katz Prior
+    log_prior = None
+    katz_failed = False   # V22: флаг вместо тихого BIC-fallback
+    if kp is not None:
+        try:
+            log_prior = float(kp.logprior(eq))
+        except Exception as e:
+            print(f'⚠️ KatzPrior.logprior упал на "{eq}": {e}')
+            log_prior = None
+            katz_failed = True
+    else:
+        print('⚠️ KatzPrior не инициализирован — MDL БЕЗ приора!')
+        log_prior = None
+        katz_failed = True
+        
+    # Fisher Matrix
+    fisher_penalty = 0.0
+    if compute_fisher:
+        try:
+            model_obj = ScalarTorsionModelJAX(eq, "mdl_calc")
+            hessian = compute_fd_hessian(model_obj, model['x_opt'])
+            diag = np.diag(hessian)
+            # V30: если хоть один I_ii=nan (граничный параметр) → penalty=0.
+            # Было: skip → занижало penalty → бонус модели с неопределённым параметром.
+            if not np.all(np.isfinite(diag)):
+                raise ValueError('Partial or no finite Fisher diagonal')
+            # V26: Sousa MDL — theta_i = prior width (не |x_i|).
+            # Было: theta_i = max(|x_i|, 1e-10). Если x_i ≈ 0 (типично для log_a0),
+            # log(1e-10) ≈ -23 → искусственно уменьшал MDL → бонус моделям с x_i ≈ 0.
+            # Теперь theta_i = prior width — фиксированный масштаб, bias исчезает.
+            prior_widths = _get_prior_widths(model['x_opt'])
+            for i, I_ii in enumerate(diag):
+                I_fisher = max(float(I_ii) / 2.0, 1e-10)
+                theta_i = max(prior_widths[i], 1e-6)
+                fisher_penalty += 0.5 * np.log(I_fisher) + np.log(theta_i)
+        except Exception:
+            fisher_penalty = 0.0
+            
+    # ИСТИННЫЙ Sousa: Katz ЗАМЕНЯЕТ BIC
+    # V31: (k/2)*log(N) — та же шкала, что struct_penalty = -(k/2)*log(3).
+    # V30 было k*log(N) — штраф в 2× строже BIC (в полу-единицах chi2).
+    _n_data = 4
+    if log_prior is not None:
+        # V32: Sousa MDL — МИНУС (KATZ_MODE='LOG_P': logprior = log P ≤ 0)
+        mdl = chi2/2.0 + struct_penalty - log_prior + fisher_penalty
+    else:
+        mdl = chi2/2.0 + (k/2.0)*np.log(_n_data) + struct_penalty + fisher_penalty
+        
+    return mdl, n_ops, log_prior, fisher_penalty, katz_failed
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("runname", type=str)
+    parser.add_argument("comp", type=int)
+    parser.add_argument("--top", type=int, default=20)
+    args = parser.parse_args()
+    
+    kp = init_katz()
+    
+    base_dir = f"result_jax_v2/{args.runname}/core_{args.comp}"
+    
+    # Ищем ТОЛЬКО оригинальные summary файлы (игнорируем MDL_FINAL)
+    summary_files = [f for f in glob.glob(os.path.join(base_dir, "*", "summary_*.txt")) 
+                     if "MDL" not in os.path.basename(f)]
+    
+    if not summary_files:
+        print(f"❌ Не найдено оригинальных файлов summary.txt в {base_dir}")
+        sys.exit(1)
+        
+    latest_summary = max(summary_files, key=os.path.getctime)
+    print(f"📄 Читаем файл: {latest_summary}")
+    
+    models = parse_summary(latest_summary, top_n=args.top)
+    if not models:
+        print("❌ Не удалось распарсить ни одной модели из файла.")
+        sys.exit(1)
+        
+    print(f"📊 Считаем полный MDL для {len(models)} моделей...")
+    
+    results = []
+    for i, m in enumerate(models):
+        print(f"[{i+1}/{len(models)}] {m['eq']}...")
+        mdl, p_ops, log_prior, fisher, katz_failed = calculate_mdl(m, kp, compute_fisher=True)
+        m['mdl'] = mdl
+        m['p_ops'] = p_ops
+        m['katz'] = log_prior
+        m['fisher'] = fisher
+        m['katz_failed'] = katz_failed
+        results.append(m)
+    
+    # V22: clean-модели (katz_ok) и failed-модели не смешиваются в рейтинге
+    n_failed = sum(1 for m in results if m['katz_failed'])
+    if n_failed:
+        print(f"\n⚠️  {n_failed}/{len(results)} моделей без Katz — "
+              f"исключены из основного рейтинга (показаны отдельно с ⚠️)")
+    
+    results.sort(key=lambda x: (x['katz_failed'], x['mdl']))
+    
+    # Безопасное формирование имени файла
+    dir_name = os.path.dirname(latest_summary)
+    base_name = os.path.basename(latest_summary).replace("summary_", "")
+    out_file = os.path.join(dir_name, f"summary_MDL_{base_name}")
+    
+    with open(out_file, 'w', encoding='utf-8') as f:
+        f.write(f"# СВОДКА (Composite Score)\n{'='*60}\n\n")
+        for i, m in enumerate(results):
+            f.write(f"МЕСТО #{i+1}\n")
+            f.write(f"Уравнение : {m['eq']}\n")
+            f.write(f"chi2      = {m['chi2']:.4f}\n")
+            f.write(f"Comp_Score= {m['mdl']:.4f}\n")
+            f.write(f"p_ops     = {m['p_ops']}\n")
+            katz_str = f"{m['katz']:.4f}" if m['katz'] is not None else "FAILED"
+            marker = "⚠️  " if m['katz_failed'] else ""
+            f.write(f"{marker}Katz      = {katz_str}\n")
+            f.write(f"Fisher    = {m['fisher']:.4f}\n\n")
+            
+    print(f"\n✅ Новый рейтинг сохранен: {out_file}")
+    print("🏆 ТОП-3 МОДЕЛИ ПО COMPOSITE SCORE:")
+    for i, m in enumerate(results[:3]):
+        print(f"  {i+1}. {m['eq']} | MDL={m['mdl']:.2f} | chi2={m['chi2']:.2f}")

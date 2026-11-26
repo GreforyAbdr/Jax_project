@@ -1,0 +1,47 @@
+pow(x,x)
+pow(x,(a0*x))
+x + pow(x,x)
+a0 - pow(x,x)
+x*(a0 - x)
+a0/(a1 - x)
+a0*x
+(a0 - x)/x
+a1*(a0 + x)
+pow(x,a0)
+a1 + pow(x,a0)
+x - pow(x,a0)
+a0*x - x
+pow(x,a0)/x
+a0/pow(x,x)
+a1*pow(x,a0)
+a0 - pow(x,a1)
+a0 - x
+a0/x - x
+pow(x,(a0/x))
+pow(x,(pow(x,a0)))
+a0 + x
+a0/(a1 + x)
+pow(x,x)/x
+x + pow(x,a0)
+a0*pow(x,x)
+pow(x,(pow(x,x)))
+x*(a0 + x)
+-x
+a0/x + a1
+pow(x,(a0 - x))
+a0 + a1*x
+x
+a0/x
+x - pow(x,x)
+pow(x,(a0 + x))
+a0 + pow(x,x)
+a1*(a0 - x)
+-x + pow(x,a0)
+x/(a0 - x)
+a0*x + x
+x*pow(x,x)
+-x + pow(x,x)
+x/(a0 + x)
+a0/x + x
+x/pow(x,x)
+x*pow(x,a0)

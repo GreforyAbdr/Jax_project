@@ -1,0 +1,26 @@
+{
+  "runname": "my_new_basis",
+  "comp": 3,
+  "basis": [
+    [
+      "x",
+      "a"
+    ],
+    [
+      "sin",
+      "cos",
+      "inv"
+    ],
+    [
+      "+",
+      "*",
+      "-",
+      "/",
+      "pow"
+    ]
+  ],
+  "timestamp": "2026-11-04T19:23:18.818191",
+  "n_raw": 30,
+  "n_kept": 11,
+  "n_rejected": 19
+}

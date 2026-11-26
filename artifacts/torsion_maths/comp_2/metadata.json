@@ -1,0 +1,28 @@
+{
+  "runname": "torsion_maths",
+  "comp": 2,
+  "basis": [
+    [
+      "x",
+      "a"
+    ],
+    [
+      "inv",
+      "exp",
+      "log_abs",
+      "cosh",
+      "sinh"
+    ],
+    [
+      "+",
+      "*",
+      "-",
+      "/",
+      "pow"
+    ]
+  ],
+  "timestamp": "2026-11-17T19:07:54.319711",
+  "n_raw": 9,
+  "n_kept": 4,
+  "n_rejected": 5
+}

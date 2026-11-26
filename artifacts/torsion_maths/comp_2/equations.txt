@@ -1,0 +1,4 @@
+log(x)
+exp(x)
+sinh(x)
+cosh(x)
